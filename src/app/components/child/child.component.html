@@ -1,0 +1,14 @@
+<h1>Listado de Posts (Componente HIJO)</h1>
+<p>Total de posts: {{ postCount() }}</p>
+
+@if (posts()) {
+  @for (post of posts(); track post.id) {
+    <strong>{{ post.title }}</strong>
+    <p>{{ post.body }}</p>
+    <br>
+  } @empty {
+    <p>No se encontraron posts.</p>
+  }
+} @else {
+  <p>Cargando posts...</p>
+}

@@ -1,0 +1,17 @@
+<h1>Listado de Posts (API JSONPlaceholder)</h1>
+
+<button (click)="goToChild()">Ir al Componente Hijo (CHILD)</button>
+
+<p>Total de posts: {{ postCount() }}</p>
+
+@if (posts()) {
+  @for (post of posts(); track post.id) {
+    <strong>{{ post.title }}</strong>
+    <p>{{ post.body }}</p>
+    <br>
+  } @empty {
+    <p>No se encontraron posts.</p>
+  }
+} @else {
+  <p>Cargando posts...</p>
+}
